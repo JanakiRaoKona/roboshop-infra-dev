@@ -5,7 +5,7 @@ resource "aws_lb" "backend" {
   security_groups    = [local.backend_alb_sg_id]
   subnets            = local.private_subnet_ids
 
-  enable_deletion_protection = true
+  enable_deletion_protection = false # for practice purpose it will be false other wise actual value is true 
 
   tags = merge(
     local.comman_tags,
