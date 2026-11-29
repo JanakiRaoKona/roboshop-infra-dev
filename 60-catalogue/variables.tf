@@ -10,5 +10,5 @@ variable "domain_name" {
 }
 
 variable "app_version" {
-  default = v4
+  default = "v4"
 }
