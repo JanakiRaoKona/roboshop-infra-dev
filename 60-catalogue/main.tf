@@ -139,7 +139,7 @@ resource "aws_autoscaling_policy" "catalogue" {
   name                   = "${local.comman_name}-catalogue"
   autoscaling_group_name = aws_autoscaling_group.catalogue.name
   policy_type            = "TargetTrackingScaling"
-  
+
   target_tracking_configuration {
     predefined_metric_specification {
       predefined_metric_type = "ASGAverageCPUUtilization"
@@ -163,5 +163,18 @@ resource "aws_lb_listener_rule" "catalogue" {
     host_header {
       values = ["catalogue.backend-alb-${var.environment}.${var.domain_name}"]
     }
+  }
+}
+
+resource "terraform_data" "catalogue_delete" {
+  # Re-run whenever the instance changes
+  depends_on = [aws_autoscaling_policy.catalogue]
+  triggers_replace = [
+    aws_instance.catalogue.id
+  ]
+
+
+  provisioner "local-exec" {
+    command = "aws ec2 terminate-instances --instance-ids ${aws_instance.catalogue.id}"
   }
 }
