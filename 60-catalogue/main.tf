@@ -41,3 +41,36 @@ resource "aws_ami_from_instance" "catalogue" {
   source_instance_id = aws_instance.catalogue.id
   depends_on         = [aws_ec2_instance_state.catalogue]
 }
+
+
+resource "aws_launch_template" "catalogue" {
+  name = "${var.project}-${var.environment}-catalogue"
+
+  image_id = aws_ami_from_instance.catalogue.id
+
+  instance_initiated_shutdown_behavior = "terminate"
+  update_default_version               = true
+  instance_type                        = "t3.micro"
+
+  vpc_security_group_ids = [local.catalogue_sg_id]
+
+  tag_specifications {
+    resource_type = "instance"
+    tags = merge(
+      local.comman_tags,
+      { Name = "${var.project}-${var.environment}-catalogue" }
+    )
+
+  }
+
+  tag_specifications {
+    resource_type = "volume"
+    tags = merge(
+      local.comman_tags,
+      { Name = "${var.project}-${var.environment}-catalogue" }
+    )
+
+  }
+
+}
+
