@@ -299,7 +299,7 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_vpn" {
 ### Frontend ###  
 
 # frontend is accepting connection from frontend_alb on port number 80
-resource "aws_vpc_security_group_ingress_rule" "frontend_frontend_alb_http" {
+resource "aws_vpc_security_group_ingress_rule" "frontend_frontend_alb" {
   security_group_id = local.frontend_sg_id # destination where your creating the rule 
 
   referenced_security_group_id = local.frontend_alb_sg_id # source where is traffic coming from  
@@ -309,7 +309,7 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_frontend_alb_http" {
 }
 
 # frontend is accepting connection from bastion on port number 22
-resource "aws_vpc_security_group_ingress_rule" "frontend_bastion_http" {
+resource "aws_vpc_security_group_ingress_rule" "frontend_bastion" {
   security_group_id = local.frontend_sg_id # destination where your creating the rule 
 
   referenced_security_group_id = local.bastion_sg_id # source where is traffic coming from  
@@ -319,7 +319,7 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_bastion_http" {
 }
 
 # frontend is accepting connection from vpn on port number 22
-resource "aws_vpc_security_group_ingress_rule" "frontend_vpn_http" {
+resource "aws_vpc_security_group_ingress_rule" "frontend_vpn" {
   security_group_id = local.frontend_sg_id # destination where your creating the rule 
 
   referenced_security_group_id = local.vpn_sg_id # source where is traffic coming from  
