@@ -39,6 +39,7 @@ resource "aws_route53_record" "frontend_alb" {
   zone_id = var.aws_zone_id
   name    = "${var.project}-${var.environment}.${var.domain_name}" # roboshop-dev-janakiraodevops.online 
   type    = "A"
+  ttl     = 1
 
   alias {
     name                   = aws_lb.frontend.dns_name
