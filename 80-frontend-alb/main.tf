@@ -29,7 +29,7 @@ resource "aws_lb_listener" "https" {
 
     fixed_response {
       content_type = "text/plain"
-      message_body = "<h1>I am from frontend ALB </h1>"
+      message_body = "<h1>I am from frontend ALB TLS </h1>"
       status_code  = "200"
     }
   }
@@ -37,7 +37,7 @@ resource "aws_lb_listener" "https" {
 
 resource "aws_route53_record" "frontend_alb" {
   zone_id = var.aws_zone_id
-  name    = "*.frontend-alb-${var.environment}.${var.domain_name}"
+  name    = "${var.project}-${var.environment}.${var.domain_name}" # roboshop-dev-janakiraodevops.online 
   type    = "A"
 
   alias {
