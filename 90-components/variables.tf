@@ -14,6 +14,11 @@ variable "domain_name" {
 variable "components" {
   type = map(any)
   default = {
+    frontend = {
+      rule_priority = 10 # this is single listener so no worry you can give any number 
+      app_version   = "v4"
+    }
+
     user = {
       rule_priority = 20
       app_version   = "v4"
